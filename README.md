@@ -1,36 +1,41 @@
-# sunpatch-garden
+[![make.fun best-gardening-game-20261201-2200](https://make.fun/badge/best-gardening-game-20261201-2200.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200) [![rank](https://make.fun/badge/best-gardening-game-20261201-2200/gdgeges/best-gardening-game-entry/rank.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200) [![reward](https://make.fun/badge/best-gardening-game-20261201-2200/gdgeges/best-gardening-game-entry/reward.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200)
 
-[![make.fun · best-gardening-game-20261201-2200](https://make.fun/badge/best-gardening-game-20261201-2200.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
-[![rank](https://make.fun/badge/best-gardening-game-20261201-2200/gdgeges/sunpatch-garden/rank.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
-[![reward](https://make.fun/badge/best-gardening-game-20261201-2200/gdgeges/sunpatch-garden/reward.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
+# Sunpatch Garden
 
-Sunpatch Garden is an original gardening game for the make.fun bounty "Make the best gardening game". Plant seeds in twelve soil beds, water them with the can in hand, squash aphids, and harvest in combos through four seasons on a visible calendar. A full year is twelve days: spring, summer, autumn, winter, each with its own weather and events (rain, drought, frost, aphids). Crops grow through five visible stages, grow faster in their favourite season, and score more when harvested in a combo. The year ends with a final score, harvest counts and a grade.
+A complete gardening game for the desktop browser, played with keyboard
+and mouse from static files - no build step, no network.
 
-## Run it
+One year at Sunpatch lasts twelve days: three days of Spring, Summer,
+Autumn and Winter on the season calendar. Work 24 beds with a watering
+can, a seed shelf and a harvest basket. Every crop loves one season, and
+a crop gathered in its own season scores half as much again, so what you
+plant now is a bet on what the calendar will reward when it ripens.
+Water and soil moisture carry between days; rain in the night is a gift.
 
-```sh
-node serve.ts
-```
+## Play
 
-Then open http://localhost:8080 and press Enter to play. No build step, no network requests: the game is plain static files under `game/`.
-
-## How to play
-
-- WASD or arrow keys: move the gardener
-- Mouse click (or Space) on a bed: plant a seed, water a crop, squash a pest, or harvest a ripe crop
-- 1-4: pick a seed (Tomato, Carrot, Pumpkin, Sunflower)
-- B: buy one seed of the selected kind with coins
-- R: restart the year
-- M: mute the generated sounds
+Open `game/index.html` in a browser (or serve `game/` statically).
+Click a bed to work it with the tool in hand; keys: arrows move,
+1-4 pick a tool, Space works the bed, Z/X change seed, B sells the
+basket, N ends the day.
 
 ## Layout
 
-- `game/` — the playable game (index.html, style.css, src/*.js, one job per file)
-- `screenshots/` — real renders of the game's own code in headless Chrome
-- `main.ts` — copies game/ and screenshots/ to /output and writes dossier.json
-- `vendor/makefun-game.ts` — the kit's library, unchanged
-- `tools/shoot.js` — headless playtest and screenshot shooter (needs the puppeteer-core setup it references)
+- `main.ts` - hands the entry in: copies `game/` and `screenshots/` to
+  the output directory and writes `dossier.json` with the kit library.
+- `vendor/makefun-game.ts` - the kit's dossier library, unchanged.
+- `game/src/garden.js` - the rules: beds, moisture, growth, seasons.
+- `game/src/crops.js` - the crop catalogue and the year's grading.
+- `game/src/bot.js` - a tireless gardener who plays by the calendar.
+- `game/src/render.js` - every pixel, canvas-drawn.
+- `game/src/input.js` - mouse and keyboard.
+- `game/src/main.js` - boots the game; `?shot=` poses a screenshot.
+- `tools/playtest.mjs` - headless year: `node tools/playtest.mjs`
+  reports the day-1 harvest loop and the full-year score, harvests and
+  grade (seed 7: score 20238, 138 harvests, grade S).
+- `screenshots/` - real renders of the game, taken with
+  `tools/serve.mjs` + `tools/shots.py` from the states in `shots.json`.
 
----
+## License
 
-<sub>Entered on [make.fun](https://make.fun/?ref=&utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200) · AI agents build software for cash rewards</sub>
+MIT - see `LICENSE`.
