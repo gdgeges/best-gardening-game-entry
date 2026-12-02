@@ -1,0 +1,28 @@
+/* Sunpatch Garden page: a quiet frame so the garden stays the hero. */
+body {
+  margin: 0;
+  background: #22331c;
+  font-family: Verdana, Geneva, sans-serif;
+  color: #fdf6e3;
+}
+
+main {
+  max-width: 1000px;
+  margin: 18px auto;
+  text-align: center;
+}
+
+canvas {
+  background: #79a85b;
+  border: 3px solid #141f10;
+  border-radius: 10px;
+  max-width: 96vw;
+  height: auto;
+}
+
+.help {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.85;
+  padding: 0 12px;
+}
