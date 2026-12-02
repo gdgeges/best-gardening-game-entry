@@ -189,4 +189,4 @@ export function yearSummary(state) {
     grade: state.grade || gradeForScore(state.score),
     over: state.over,
   };
-    }
+}
